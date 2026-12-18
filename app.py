@@ -4,9 +4,11 @@ import sqlite3
 import csv
 import io
 from scanner import scan_network
+from database import init_db
 
 app = Flask(__name__)
 app.secret_key = "scanner-project-key"
+init_db()
 
 
 def get_db():
@@ -145,4 +147,4 @@ def export_csv(scan_id):
 
 
 if __name__ == "__main__":
-    app.run(debug=False)
+    app.run(host="127.0.0.1", port=5000, debug=False)
